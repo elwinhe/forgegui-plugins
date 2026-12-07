@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.8 — production
+
+- Game planning now uses genre guides for the first 30 seconds, loop, progression, UI and world, plus 24 named UI styles, 13 HUD archetypes and colour-role palettes (FOR-1406). Intake offers named styles by genre and records the selected style and HUD through existing manifest fields.
+- Ports four internal builder references as Roblox Studio guidance, including Stud Slab construction, native instance properties and the plugin's existing art, motion and UI-check utilities. UI passes and GUI prompts carry the chosen palette, motif, radius and signature; generated framed art keeps its own rim.
+- Ships all four references in Claude, OpenAI and Codex packages. No image assets, runtime code, MCP endpoints or backend contract changes; the OpenAI staging preview keeps its `1.9.0-beta.1` label.
+
 ## 1.9.7 — production
 
 - Publishing guidance now matches Roblox sign-in publishing on ForgeGUI production (FOR-1092, gitreposit #1207): a Personal connection comes from linking or reconnecting the Roblox account in ForgeGUI (Settings or `/forge-mcp`) and approving asset read/write, and lists as `auth_type: "oauth"`. Accounts linked before that consent must reconnect once. ForgeGUI accepts no new publishing keys. An existing `api_key` connection keeps working until the same Roblox user signs in; it then lists as `disabled` with `replaced_by_oauth`, and new work selects the active OAuth connection. Group OAuth (`oauth_group`) is unavailable. Before this change `references/publishing-connections.md` and `references/audio-publication.md` said OAuth was unavailable, which contradicts the live `asset_capabilities` report.

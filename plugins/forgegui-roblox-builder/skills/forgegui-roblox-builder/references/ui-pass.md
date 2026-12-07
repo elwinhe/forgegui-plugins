@@ -15,7 +15,7 @@ uses live elsewhere:
 
 ## Before you build
 
-Write down five things:
+Write down six things:
 
 - the goal in one sentence (for example, "the shop answers: what do I get, what does it cost, can I
   afford it");
@@ -23,7 +23,9 @@ Write down five things:
   a registered owned asset, or the style-plate substitute in `gui-art.md`;
 - the art registry, which `UiCheck.provenance` checks every screen against;
 - what is in scope, meaning which screens, and which require generated-art provenance before implementation; audit every such screen even if it ends up entirely primitive. Out-of-scope screens need no new generation;
-- what is out of scope: gameplay code, the world, and anything else not listed.
+- what is out of scope: gameplay code, the world, and anything else not listed;
+- the named style and HUD archetype from the look-spec (`references/ui-styles.md`,
+  `references/hud-layouts.md`), with the user's references taking precedence.
 
 Then classify every overlay before you build it:
 
@@ -41,11 +43,15 @@ Then classify every overlay before you build it:
      Roblox's menu owns it.
 2. **One frame per visual unit.** Generated art that draws its own rim gets no `UIStroke`, no border
    and no visible background; placing it with `GuiArt` enforces this. Content inside framed panel
-   art sits on borderless fills. A stroked box there is a frame inside a frame.
+   art sits on borderless fills. A stroked box there is a frame inside a frame. A named style's
+   construction applies to native primitives; generated framed art carries that style's rim.
 3. **Icons stand on their own.** Put no chip, ring, disc or plate around an icon. Depth comes from a
-   soft drop shadow: a darker copy of the icon, a few pixels lower, placed as a sibling.
-4. **Every `UIStroke` has a stated purpose**: text legibility, focus, or a state change. Remove the
-   rest.
+   soft drop shadow: a darker copy of the icon, a few pixels lower, placed as a sibling. A named
+   style's round disc, medallion or ring is the button's own face, one visual unit, not a plate
+   added behind a standalone icon.
+4. **Every `UIStroke` has a stated purpose**: text legibility, focus, or a state change. The style's
+   specified outline and inner rim are "the style's edge", applied exactly once per element;
+   any stroke beyond that spec still needs a legibility, focus or state reason. Remove the rest.
 5. **Hierarchy.** On each card, the most important number and the primary action are the largest,
    highest-contrast things. A squint test must still find them.
 6. **Design and capture every state:**

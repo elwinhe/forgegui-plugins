@@ -8,7 +8,9 @@ whole build happens in around that loop.
 
 ## 1. Turn the ask into a target you can measure
 
-A vague prompt names a genre, not a game. Before planning assets, get something concrete to aim at: a video,
+A vague prompt names a genre, not a game. Before planning assets, read `references/genres.md`
+for that genre's first 30 s, loop, ladder, world and look; the user's references win. Get
+something concrete to aim at: a video,
 screenshots, an existing experience. Then measure it into a **look-spec**, a short file in the project with:
 
 - **Scale.** Pick one anchor object, decide its size in studs, and derive everything else from the reference's
@@ -16,7 +18,11 @@ screenshots, an existing experience. Then measure it into a **look-spec**, a sho
   wall, goal mouth and pad position came from that factor rather than from eyeballing.
 - **Palette.** Six to twelve hexes sampled from frames, named by role (`team-blue`, `hud-dark`, `sky-day`),
   which also become the manifest's `palette` and the style card in every prompt (`SKILL.md` §3).
-- **HUD.** Positions and sizes as screen fractions, so they survive any viewport.
+- **HUD.** Positions and sizes as screen fractions, so they survive any viewport. Name the style
+  from `references/ui-styles.md` and primary HUD archetype from `references/hud-layouts.md`;
+  record eight role hexes (`references/ui-palettes.md`), a font pair and the signature. Keep these
+  in the manifest's existing `art_direction` text and a `decisions` entry with topic `style`
+  (`references/intake.md`), not new fields.
 - **Camera and motion.** Follow distance, FOV, top speed, jump height, respawn timing, whatever the genre lives
   on, as numbers with a note saying which are measured and which are estimates to tune.
 - **The asset list** (`SKILL.md` §2) written before any spend, with the source of each item.

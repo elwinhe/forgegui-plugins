@@ -129,12 +129,19 @@ identical.
 
 ## Templates by type
 
+Fill `<palette>` and the style words from the chosen named style in `references/ui-styles.md`,
+with colour roles from `references/ui-palettes.md`; the user's references win. Panel and button
+prompts use its palette, motif, radius and signature instead of a generic genre look. Include the
+style's actual construction words, not just its name; the art carries its rim, with no extra
+UIStroke on placement. Keep standalone icon prompts free of discs, plates and surrounding rims.
+
 Every template ends with the same clauses, and they are what keep the output import-ready: "fully
 transparent background", "no text", "no drop shadow outside the shape", "no surrounding frame or
 border around the artwork".
 
 `type` accepts five values: `gui_button`, `gui_icon`, `gui_panel`, `gui_asset` (the default) and
-`gui_frame`. The four below have been exercised on real builds. `gui_frame` has not — it is in the
+`gui_frame`. The four below have been exercised on real builds; the named-style wording of the
+button and panel templates has not been run yet. `gui_frame` has not — it is in the
 live schema and presumably returns a border or window chrome, but nothing here has tested what it
 returns or how it slices, so treat a first use as an experiment and write down what comes back
 rather than assuming it behaves like `gui_panel`. (Submit GUI jobs one at a time and wait for each to finish. Twice, a second job submitted within a
@@ -145,10 +152,10 @@ rules it was not retried, so the type is still unverified.)
 ### `gui_button`: a matched pair
 
 ```text
-A game UI kit for a <genre and setting>: one wide rounded button and one square icon button, in <two
-or three palette colours>, with <one motif> detailing and a subtle <accent> rim. Clean flat vector
-style, centered, fully transparent background, no text, no drop shadow outside the shape, no
-surrounding frame or border around the artwork.
+A game UI kit for a <genre and setting> in <chosen named style and construction words>: one wide
+button and one square icon button, in <palette>, with <style motif>, <style radius> corners and
+<style signature and edge treatment>. Centered, fully transparent background, no text, no drop
+shadow outside the shape, no surrounding frame or border around the artwork.
 ```
 
 `count: 2` returns two variants of the pair; pick one as the style reference for the rest of the
@@ -159,7 +166,7 @@ session. Text goes on top in Luau, never in the art, so one button serves every 
 ```text
 A game icon sheet: eight separate, individually centered icons arranged in a 4 by 2 grid with wide
 fully transparent gaps between every icon so none touch or overlap. Icons, in order: <eight short
-noun phrases>. Polished stylized <genre> game UI style matching <palette>, soft highlights, subtle
+noun phrases>. Polished <chosen named style and construction words> game UI matching <palette>, soft highlights, subtle
 <accent> rim light. No text, no background, no frame, no shadow outside each icon.
 ```
 
@@ -170,11 +177,11 @@ list. Eight per call is one generation instead of eight.
 ### `gui_panel`: a window background
 
 ```text
-A large empty game menu panel for a <genre and setting>: a wide rounded rectangle window with a
-<interior colour> interior, an ornate <accent> rim, <corner motif> from the lower corners, a small
-<crest> centered on the top edge. The interior is empty and clean so text and buttons can sit on
-it. Polished stylized <genre> game UI, fully transparent background outside the panel, no text, no
-buttons inside, no drop shadow outside the shape.
+A large empty game menu panel for a <genre and setting> in <chosen named style and construction
+words>: a wide window with <style radius> corners, <palette and interior colour>, <style motif>
+and <style signature and edge treatment>. The interior is empty and clean so text and buttons
+can sit on it. Fully transparent background outside the panel, no text, no buttons inside,
+no drop shadow outside the shape.
 ```
 
 The panel carries its own rim, so it is the whole window background; never put it inside a Roblox
@@ -183,11 +190,12 @@ limits how far it can stretch: past roughly 1.5 times its native aspect, generat
 
 ### `gui_panel`, restrained: when the brief is not a fantasy game
 
-The template above asks for "an ornate rim", a corner motif and a crest, and that is exactly what
-comes back. For a stylized casual game it is right. For anything grounded (a military shooter, a
-sim, a productivity-flavoured tycoon) it is the single biggest source of the "AI-looking UI"
-complaint: a thick gold rim with corner ornaments around every window. Ask for the opposite, in as
-many words, and reference the project's flat button so the two are one family:
+Stock prompts asking for "an ornate rim", a corner motif and a crest produce exactly that.
+For anything grounded (a military shooter, a sim, a productivity-flavoured tycoon), the thick
+gold rim with corner ornaments around every window is a source of the "AI-looking UI" complaint.
+The named style supplies a specific alternative. When it calls for restrained surfaces, ask for
+that explicitly and reference the project's flat button so the two are one family; use the
+negatives below only when they agree with the chosen style:
 
 ```text
 A large empty menu window panel for a <genre and setting>, in the same family as the reference flat

@@ -247,7 +247,7 @@ Short text inside a logo rendered correctly. Keep every other label out of the a
 ### Full-bleed backdrops: `generation_image`, not `generation_gui`
 
 Loading splashes and title backdrops are scenes, not UI parts (a title backdrop only for a title
-screen the user asked for). `generation_image` with type
+or deploy screen the user asked for or their reference shows). `generation_image` with type
 `thumbnail` accepts `game_style`, which carries the same art direction:
 
 ```text

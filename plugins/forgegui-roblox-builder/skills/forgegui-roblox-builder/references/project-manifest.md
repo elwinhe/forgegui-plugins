@@ -26,7 +26,7 @@ Illustrative IDs below are placeholders, not usable assets. Start a real project
   "style_version": 1,
   "decisions": [
     { "asked": "2026-09-15", "topic": "interface_tone", "answer": "restrained and flat; menus like Modern Warfare (2019)", "by": "user" },
-    { "asked": "2026-09-15", "topic": "features", "answer": "in: startup sequence, title-screen operator, lobby, loadout, levels, bots. out: shop, mobile layout", "by": "user" },
+    { "asked": "2026-09-15", "topic": "features", "answer": "in: lobby, loadout, levels, bots. out: shop, mobile layout", "by": "user" },
     { "asked": "2026-09-15", "topic": "spend", "answer": "accepted recommendation: paid generation authorized, no cap", "by": "defaults" }
   ],
   "run": null,

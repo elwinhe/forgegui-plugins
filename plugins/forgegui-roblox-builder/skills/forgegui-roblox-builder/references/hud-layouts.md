@@ -141,11 +141,13 @@ BL key hints (desktop)  BC quest pill over XP / next-zone bar   BR event timer
 
 ### 7. Lobby and mode select
 
-- A mode label strip above a big PLAY at Y ≈ 0.85: #2A3EEA, 0.13 × 0.06, 2 px white stroke,
-  with white "<" ">" chevrons about 50 px either side.
+- The HUD of a lobby the player already walks in, never a screen over the game at spawn: no
+  full-screen backdrop, no PLAY or START to press first.
+- A mode label strip at Y ≈ 0.85: #2A3EEA, 0.13 × 0.06, 2 px white stroke, with white "<" ">"
+  chevrons about 50 px either side; where the game has a queue, its CTA (JOIN QUEUE) goes under it.
 - CTA recipe: green pill #2FCB4C over a darker lip #1E9636, white BuilderSansExtraBold. The same
   recipe serves CLAIM.
-- Obby and tower: lobby is the menu; in play only the stage or floor counter TC, a coin counter,
+- Obby and tower: the lobby leads straight onto the course; in play only the stage or floor counter TC, a coin counter,
   and a small ML grid (Skip, Shop, Settings with a mute toggle). Keep C and lower C clear.
 
 ### 8. Loadout and character select (full screen)

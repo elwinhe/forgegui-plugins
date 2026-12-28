@@ -246,7 +246,8 @@ Short text inside a logo rendered correctly. Keep every other label out of the a
 
 ### Full-bleed backdrops: `generation_image`, not `generation_gui`
 
-Loading splashes and title backdrops are scenes, not UI parts. `generation_image` with type
+Loading splashes and title backdrops are scenes, not UI parts (a title backdrop only for a title
+screen the user asked for). `generation_image` with type
 `thumbnail` accepts `game_style`, which carries the same art direction:
 
 ```text
@@ -258,7 +259,7 @@ Place it with `ScaleType.Crop`; it is the one piece of art that should fill the 
 
 The same call makes map cards and mode tiles. Ask for "calm darker space on the left for overlaid
 interface text" and lay the title over a bottom-up gradient; a card built from generated key art and
-real config values (mode, team size, score limit) fills the dead half of a title screen with
+real config values (mode, team size, score limit) fills the dead half of a lobby or menu panel with
 something true. It also gives you a **lighting target**: if the key art shows overcast dusk with
 sodium floods and the playable map is lit like a stock noon baseplate, the map is the thing that is
 wrong.

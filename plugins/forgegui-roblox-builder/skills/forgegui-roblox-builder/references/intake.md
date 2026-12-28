@@ -5,8 +5,8 @@ when that prompt opens a decision nobody has made yet**. Everything else is buil
 
 This exists because guessing is expensive. On the project these notes come from, the first build was
 rejected as "AI-looking", the second because "it does not match at all what I wanted", and a third
-round was spent adding things the user had always assumed were coming: a startup animation, their
-character on the title screen, a level system, an admin panel. Each of those was one question. None
+round was spent adding things the user had always assumed were coming: a level system,
+a loadout, a results screen, an admin panel. Each of those was one question. None
 was asked, because the request read as complete ("build the entire base game, AAA look") and the
 intake covered budget and scope but not taste or expectations.
 
@@ -32,7 +32,7 @@ numbered format in `SKILL.md`. Every question carries likely options and your re
 
 | # | Question | Ask it when | Why it earns a slot |
 | --- | --- | --- | --- |
-| 1 | **Reference.** A game, a video, screenshots to match? For a whole game, ask for four shots: a wide shot of the play area or build, one with the HUD visible, a title or menu screen, and a sky or VFX moment | No reference was given, or the prompt names a game or an idea with nothing attached | Decides the look more than any adjective, and it is the one slot the builder cannot fill itself: references come from the user (`reference-capture.md`). Prefer extracting frames from supplied videos or links with `scripts/reference_frames.py`; ask for screenshots only if extraction is unavailable or fails. Retain the selected capture path in the ledger |
+| 1 | **Reference.** A game, a video, screenshots to match? For a whole game, ask for four shots: a wide shot of the play area or build, one with the HUD visible, the lobby or a menu, and a sky or VFX moment | No reference was given, or the prompt names a game or an idea with nothing attached | Decides the look more than any adjective, and it is the one slot the builder cannot fill itself: references come from the user (`reference-capture.md`). Prefer extracting frames from supplied videos or links with `scripts/reference_frames.py`; ask for screenshots only if extraction is unavailable or fails. Retain the selected capture path in the ledger |
 | 2 | **UI style.** Offer the genre's first-choice named style and two alternatives from `references/ui-styles.md` ("Styles by genre"), with the first choice ticked as the recommendation; free answer: "name a game whose menus you like" | The genre and the user's references do not already settle the look | The stock panel and button prompts produce ornate gold rims. On a grounded game that is what users call "AI-looking", and it costs a full regeneration to undo |
 | 3 | **What is in the game.** Offer a checklist for the genre rather than an open question (below) | The request names a genre, not a feature list | Users assume features. A checklist turns an assumption into a decision in one reply |
 | 4 | **Players.** Solo against bots, multiplayer, or multiplayer with bots filling empty slots? | Not stated | Changes the server architecture, not just content |
@@ -63,8 +63,6 @@ manifest fields or record an unaccepted recommendation as a user answer.
 
 Multi-select. Lead with your recommended set already ticked. Shooter:
 
-- Startup sequence (studio-style ident before the title screen)
-- Title screen with the player's character on it
 - Lobby / matchmaking screen, loadout screen, settings, how-to-play
 - HUD beyond health and ammo: minimap or sensor, damage direction and screen feedback, kill feed,
   scoreboard
@@ -79,6 +77,11 @@ line is absent. Cover the brief-table genres too (fighting, shooter, survival, f
 sports, roleplay, tower defense and retro); derive their screens from the cited HUD archetype in
 `references/hud-layouts.md` and their progression from the brief's loop. Keep the shooter
 checklist above as its supplement. Do not silently add features beyond the selected checklist.
+
+**How the game starts is not a checklist item.** A game shows at most a short loading screen, then
+the player stands in its lobby or start area, in control. Never offer, tick or recommend a title
+screen, a PLAY screen or a startup sequence, in any genre: build one only when the user asks for one
+in their own words, or their reference shows a deploy screen. "Defaults" is not asking for one.
 
 Anything unticked is **out**, and you say so in the brief, so its absence later is a decision the
 user made rather than something you forgot.
@@ -131,7 +134,7 @@ the first open question. Round one is how a vague prompt gets built up to the fu
 probe for what is missing, then construct the brief from the answers.
 
 - **Question 1 first, in the shape the placeholder stands for:** the game idea or link, and the
-  four shots (a wide shot of the play area, one with the HUD visible, a title or menu screen, a sky
+  four shots (a wide shot of the play area, one with the HUD visible, the lobby or a menu, a sky
   or VFX moment). Say why in one sentence: without them, likeness can only be guessed, not
   measured. If the prompt names no game or genre at all, the idea is part of this question, because
   the feature checklist (question 3) cannot be offered until a genre exists.

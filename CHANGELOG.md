@@ -4,6 +4,7 @@
 
 - Game planning now uses genre guides for the first 30 seconds, loop, progression, UI and world, plus 24 named UI styles, 13 HUD archetypes and colour-role palettes (FOR-1406). Intake offers named styles by genre and records the selected style and HUD through existing manifest fields.
 - Ports four internal builder references as Roblox Studio guidance, including Stud Slab construction, native instance properties and the plugin's existing art, motion and UI-check utilities. UI passes and GUI prompts carry the chosen palette, motif, radius and signature; generated framed art keeps its own rim.
+- Games open into their lobby or start area after at most a short loading screen (FOR-1422). The shooter checklist no longer recommends a startup sequence and a title screen, the lobby HUD layout no longer starts from a big PLAY button, and a title or deploy screen is built only when the user asks for one or their reference shows a deploy screen.
 - Ships all four references in Claude, OpenAI and Codex packages. No image assets, runtime code, MCP endpoints or backend contract changes; the OpenAI staging preview keeps its `1.9.0-beta.1` label.
 
 ## 1.9.7 — production

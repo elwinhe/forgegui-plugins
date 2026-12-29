@@ -15,9 +15,12 @@ local converter only as the explicit fallback below.
 
    **Panorama prompt.** The prompt says: "seamless 360° equirectangular
    panorama, 2:1, horizon exactly at the vertical middle, left and right edges
-   continue into each other, no ground objects near the bottom edge". Add the
-   manifest's `art_direction` and pass its `style_refs`. If a skybox template was
-   supplied, use its words in the prompt; a template image is a reference
+   continue into each other, no ground objects near the bottom edge". Then
+   describe only the sky: time of day, weather, clouds, colours, mood, and sun or moon.
+   Leave out the manifest's `art_direction`, the style card, `style_refs` and `style_id`,
+   whatever the game's style, so a stud game's sky has no studs or blocky clouds. A sky
+   look the user asked for, or one their reference shows, still goes in. If a skybox
+   template was supplied, use its words in the prompt; a template image is a reference
    only once it is in ForgeGUI's ID space (see SKILL.md §3).
 2. **Prepare on the server (preferred).** The source must be exactly 2:1 and
    resolve to an owned image UUID or `mcp-artifact:<job UUID>:<index>`, not a local

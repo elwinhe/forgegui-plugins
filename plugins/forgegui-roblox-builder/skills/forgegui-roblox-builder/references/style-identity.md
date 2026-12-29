@@ -27,7 +27,7 @@ A pasted or local image is not a reference until it is an owned asset. When the 
 
 On `generation_model_3d` and `generation_image`, only when their live schemas show the fields:
 
-- Pass `style_id` and `style_version` from the manifest on every call. Together or neither — never one.
+- Pass `style_id` and `style_version` from the manifest on every call but a sky's (`references/skybox.md`). Together or neither — never one.
 - `style_brief` (≤ 4000 chars) and `style_reference_asset_ids` (≤ 4) are per-call *additions* layered on the pinned identity — for one asset that needs an extra nuance ("this one is ceremonial, gilded"). They are rejected without `style_id`/`style_version`. They do not modify the saved identity.
 - All references must resolve to images; finished model artifacts are invalid in either array. Content references describe *this object*; style fields describe the world. Do not duplicate an ID across both. Inspect the pinned revision's saved references before adding per-call references.
 - `game_style` remains the routing type and is unchanged by any of this.

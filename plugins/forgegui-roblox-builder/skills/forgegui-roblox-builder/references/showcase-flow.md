@@ -17,7 +17,7 @@ screenshots, an existing experience. Then measure it into a **look-spec**, a sho
   real dimensions. One build set the car at 12 studs long, giving one stud = 9.83 reference units, and every
   wall, goal mouth and pad position came from that factor rather than from eyeballing.
 - **Palette.** Six to twelve hexes sampled from frames, named by role (`team-blue`, `hud-dark`, `sky-day`),
-  which also become the manifest's `palette` and the style card in every prompt (`SKILL.md` §3).
+  which also become the manifest's `palette` and the style card in every prompt but the sky's (`SKILL.md` §3).
 - **HUD.** Positions and sizes as screen fractions, so they survive any viewport. Name the style
   from `references/ui-styles.md` and primary HUD archetype from `references/hud-layouts.md`;
   record eight role hexes (`references/ui-palettes.md`), a font pair and the signature. Keep these
@@ -58,7 +58,7 @@ Decision point: for a small addition to an existing game, the grey-box is the ex
 - **One asset per distinct object, duplicated for repeats.** A stand section placed twenty times beats fifty
   unique seats. One build's ledger had a wall rib placed 56 times, a small boost pad 28 times, a wheel 8 times,
   from one generation each. Scripts do the placement, so the count is a loop variable, not a spend.
-- **Carry a style card in every prompt** (`SKILL.md` §3): the palette hexes, shading, line weight, material
+- **Carry a style card in every prompt but the sky's** (`SKILL.md` §3): the palette hexes, shading, line weight, material
   feel, proportions, appended after the content words and unchanged between assets. That is what makes twenty
   generations read as one game.
 - **Single-object reference images only for 3D.** A scene concept passed to `generation_model_3d` returns the

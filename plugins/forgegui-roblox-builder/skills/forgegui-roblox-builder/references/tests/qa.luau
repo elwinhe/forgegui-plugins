@@ -422,6 +422,30 @@ do
 end
 
 do
+	-- Stud Slab: a tiled studs texture fills a stroked face. It is the face's
+	-- surface, so it is not an icon in a chip and does not frame a slab laid on it.
+	local TILE, STRETCH = { Name = "Tile" }, { Name = "Stretch" }
+	local function studs(w, h, scaleType)
+		return gui("ImageLabel", "Studs", { Image = "rbxassetid://20", ScaleType = scaleType, AbsoluteSize = px(w, h) })
+	end
+	local function slab(texture)
+		return gui("Frame", "Slab", { BackgroundTransparency = 0, AbsoluteSize = px(96, 55) }, { stroke(), texture })
+	end
+	local function auditOf(node)
+		return UiCheck.audit(gui("ScreenGui", "Hud", {}, { node }))
+	end
+	check(auditOf(slab(studs(96, 55, TILE))).errors == 0, "a tiled studs texture on a stroked slab is not a bordered icon")
+	check(count(auditOf(slab(studs(96, 55, STRETCH))), "bordered_icon") == 1, "the same image stretched instead of tiled is still reported")
+	check(count(auditOf(slab(studs(64, 40, TILE))), "bordered_icon") == 1, "a tiled image smaller than its chip is still reported")
+
+	local function panel(scaleType)
+		return gui("Frame", "Body", { BackgroundTransparency = 0, AbsoluteSize = px(600, 400) }, { studs(600, 400, scaleType), slab(studs(96, 55, TILE)) })
+	end
+	check(auditOf(panel(TILE)).errors == 0, "a slab on a studded panel body is not a frame inside a frame")
+	check(count(auditOf(panel(STRETCH)), "stroke_in_framed_art") == 1, "a slab inside real panel art still is")
+end
+
+do
 	-- The same shop done right: cards are soft fills without strokes, icons sit bare.
 	local root = gui("ScreenGui", "GameUI", {}, {
 		gui("Frame", "Panel", { AbsoluteSize = px(1000, 440) }, {

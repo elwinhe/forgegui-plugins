@@ -40,6 +40,25 @@ Camera moves are not UI motion: cinematic shots (eased Catmull-Rom paths that ha
 arrival (a slight overshoot reads as physical), Quart for exits, Quad for changes that should not
 draw attention.
 
+## The reward reveal
+
+One timeline for a hatch, a level-up and a daily claim. `Motion` covers the arrivals, the stars and the
+count. It has no helper for the flash, rays or confetti: tween those from the same LocalScript.
+
+| t (s) | Beat | How |
+| --- | --- | --- |
+| 0 | the screen dims, the sting plays | hide the pieces below, then `open()` from `Motion.modal(card, { backdrop = backdrop })` |
+| 0.05 | the banner drops in | `Motion.reveal(banner, { rise = -18, seconds = 0.25 })` |
+| 0.25 | a white flash behind the prize | an ImageLabel: its `UIScale` 0.3 → 1.2 and `ImageTransparency` to 1 over 0.12 s; skip it when the player has flashes turned off |
+| 0.3 | the prize pops on turning rays | `Motion.reveal(prize, { from = 0.5, rise = 0 })`; the rays are a sibling ImageLabel behind it, tinted the rarity colour, `Rotation` 0 → 360 in 10 s, Linear, repeating |
+| 0.35 | confetti | 20 to 30 small Frames that fall and fade over 0.9 to 1.2 s, then are destroyed |
+| 0.45 on | stars land one by one, 0.15 s apart | show the star, `Motion.pulse(star, 1.3)` and a tick sound |
+| 0.9 | the amount counts up | `Motion.countTo(label, 0, amount, { seconds = 0.5 })` |
+| 1.4 | CONTINUE arrives last | `Motion.reveal(button, { seconds = 0.2 })`, so mashing can't skip the payoff |
+
+Start each beat with `task.delay` and check first that this reveal is still open. On close, cancel the
+rays tween and destroy any confetti left. The 1.2 s budget is per tween, not for the whole sequence.
+
 ## Modals never close on a stray click
 
 Wiring a backdrop to close the modal means any click that misses a button closes the screen the
@@ -64,7 +83,7 @@ its own reasons keeps doing so.
   position rather than at wherever it happened to be. `Motion` does both; hand-written tweens
   usually do not.
 - **The HUD jumping to design size mid-tween.** Keep responsive scale and motion on *different*
-  `UIScale`s: a screen-anchored outer frame carries the viewport scale, an inner frame carries
+  `UIScale`s: each cluster's outer frame, anchored to its corner or edge, carries the viewport scale, an inner frame carries
   reveal and pulse. Animating the only `UIScale` resets the responsive scale to 1.
 - **A panel sitting 58 px lower than the mock-up.** With `IgnoreGuiInset = false`, `(0, 0)` is below
   the top bar on current clients. Anchor clusters to corners with offsets instead of placing by

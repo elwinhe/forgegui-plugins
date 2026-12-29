@@ -5,8 +5,8 @@ when that prompt opens a decision nobody has made yet**. Everything else is buil
 
 This exists because guessing is expensive. On the project these notes come from, the first build was
 rejected as "AI-looking", the second because "it does not match at all what I wanted", and a third
-round was spent adding things the user had always assumed were coming: a startup animation, their
-character on the title screen, a level system, an admin panel. Each of those was one question. None
+round was spent adding things the user had always assumed were coming: a level system,
+a loadout, a results screen, an admin panel. Each of those was one question. None
 was asked, because the request read as complete ("build the entire base game, AAA look") and the
 intake covered budget and scope but not taste or expectations.
 
@@ -32,20 +32,41 @@ numbered format in `SKILL.md`. Every question carries likely options and your re
 
 | # | Question | Ask it when | Why it earns a slot |
 | --- | --- | --- | --- |
-| 1 | **Reference.** A game, a video, screenshots to match? For a whole game, ask for four shots: a wide shot of the play area or build, one with the HUD visible, a title or menu screen, and a sky or VFX moment | No reference was given, or the prompt names a game or an idea with nothing attached | Decides the look more than any adjective, and it is the one slot the builder cannot fill itself: references come from the user (`reference-capture.md`). Prefer extracting frames from supplied videos or links with `scripts/reference_frames.py`; ask for screenshots only if extraction is unavailable or fails. Retain the selected capture path in the ledger |
-| 2 | **Interface tone.** Restrained and flat (hairline edges, one accent colour, lots of air), or ornate and stylised (rims, crests, glow)? Name a game whose menus they like | The genre does not settle it | The stock panel and button prompts produce ornate gold rims. On a grounded game that is what users call "AI-looking", and it costs a full regeneration to undo |
+| 1 | **Reference.** A game, a video, screenshots to match? For a whole game, ask for four shots: a wide shot of the play area or build, one with the HUD visible, the lobby or a menu, and a sky or VFX moment | No reference was given, or the prompt names a game or an idea with nothing attached | Decides the look more than any adjective, and it is the one slot the builder cannot fill itself: references come from the user (`reference-capture.md`). Prefer extracting frames from supplied videos or links with `scripts/reference_frames.py`; ask for screenshots only if extraction is unavailable or fails. Retain the selected capture path in the ledger |
+| 2 | **UI style.** Offer the genre's first-choice named style and two alternatives from `references/ui-styles.md` ("Styles by genre"), with the first choice ticked as the recommendation; free answer: "name a game whose menus you like" | The genre and the user's references do not already settle the look | The stock panel and button prompts produce ornate gold rims. On a grounded game that is what users call "AI-looking", and it costs a full regeneration to undo |
 | 3 | **What is in the game.** Offer a checklist for the genre rather than an open question (below) | The request names a genre, not a feature list | Users assume features. A checklist turns an assumption into a decision in one reply |
 | 4 | **Players.** Solo against bots, multiplayer, or multiplayer with bots filling empty slots? | Not stated | Changes the server architecture, not just content |
 | 5 | **Spend.** Is paid generation authorized, and does the user want a cap? | The prompt does not already authorize paid generation | Uncapped is the default and the recommended answer, so "defaults" authorizes paid generation with no cap. Never ask for a number: the plan sizes itself to the build (one generation for each distinct object the player will see, plus the main surface materials, follow-ups and fidelity-pass work) and the brief states the count as notice. Record a cap only when the user names one. Recommend 0 only when the user has already declined paid generation |
 | 6 | **Finish.** Playable prototype, or a polished build that is checked screen by screen? | Not stated | Sets how much verification and iteration to plan |
 | 7 | **Fidelity pass.** | Ask plainly with a supplied reference; otherwise ask "if you have a reference, do you want a fidelity pass against it?" in the same round. A "none" reference answer also settles this as inapplicable; never fold it into "finish" or add a second intake round | See `fidelity-pass.md` |
 
+### Style choice (question 2)
+
+The user's references win, and question 1 stays first. Use the matching genre row: its first choice
+and first two alternatives. When it has fewer than two, offer all it lists rather than inventing more. For a theme-led genre
+such as tower defense, choose the row for its theme. For example, an obby offers:
+
+- [x] Candy Tab (recommended)
+- [ ] Stud Slab
+- [ ] Glossy Bubble
+
+Keep "name a game whose menus you like" as the free answer. When the prompt names no genre yet, the row
+is unknown, so offer "the usual style for the genre you pick" as the recommended choice in the same
+round. Once the answer names the genre, use that row's first choice and say which style it is in the
+brief; do not ask a second time. If the reference already settles the
+look, record that choice without asking again. Resolve the HUD archetype from
+`references/hud-layouts.md` ("Archetype by genre") for the selected loop and devices. Record the style name, HUD
+archetype, eight hexes by role (bg, bg2, panel, panel2, stroke, accent, accent2, text), font pair and
+signature in the look-spec; the hexes also go in `palette`. Keep all of it out of `art_direction`:
+that describes the world and goes into model and material prompts, which must not ask for a HUD.
+Append an existing-format `decisions` record with `asked`, `topic: "style"`, `answer` containing
+those choices, and `by` identifying the source (`user` or accepted `defaults`). Do not add
+manifest fields or record an unaccepted recommendation as a user answer.
+
 ### Feature checklists (question 3)
 
 Multi-select. Lead with your recommended set already ticked. Shooter:
 
-- Startup sequence (studio-style ident before the title screen)
-- Title screen with the player's character on it
 - Lobby / matchmaking screen, loadout screen, settings, how-to-play
 - HUD beyond health and ammo: minimap or sensor, damage direction and screen feedback, kill feed,
   scoreboard
@@ -54,10 +75,17 @@ Multi-select. Lead with your recommended set already ticked. Shooter:
 - Admin or debug panel for the owner
 - Mobile layout
 
-Tycoon / simulator: currency HUD, shop, upgrades, rebirth, offline earnings, pets or tools, daily
-reward, settings, codes. Obby / platformer: checkpoints, stage select, timer and leaderboard, skins,
-win screen. Write a list for any other genre in the same shape: the screens, the systems, the things
-players of that genre take for granted.
+Read `references/genres.md` for every genre, including tycoon, simulator and obby: turn its UI
+and Ladder lines into the multi-select checklist, using the Loop and World lines where a Ladder
+line is absent. Cover the brief-table genres too (fighting, shooter, survival, fantasy adventure,
+sports, roleplay, tower defense and retro); derive their screens from the cited HUD archetype in
+`references/hud-layouts.md` and their progression from that table's Loop and ladder column. Keep the shooter
+checklist above as its supplement. Do not silently add features beyond the selected checklist.
+
+**How the game starts is not a checklist item.** A game shows at most a short loading screen, then
+the player stands in its lobby or start area, in control. Never offer, tick or recommend a title
+screen, a PLAY screen or a startup sequence, in any genre: build one only when the user asks for one
+in their own words, or their reference shows a deploy screen. "Defaults" is not asking for one.
 
 Anything unticked is **out**, and you say so in the brief, so its absence later is a decision the
 user made rather than something you forgot.
@@ -91,13 +119,13 @@ instruction:
 
 Still open, asked in the same round, most consequential first: **features** (question 3, the genre
 checklist with the named game's set already ticked, because "exactly like X" names the game, not
-its screens), **players** (question 4), and **interface tone** (question 2) only when no attached
+its screens), **players** (question 4), and **UI style** (question 2) only when no attached
 image shows the HUD or a menu. That is two or three questions, inside the ceiling; spend and the
 fidelity pass are settled and are not asked again.
 
 Fewer images than the prompt asks for, or images that cover only part of the game (GUI but no
 world, world but no sky), are still a supplied reference: use them, do not ask for more, and let
-the uncovered surfaces fall to interface tone and the style words. The fidelity pass measures only
+the uncovered surfaces fall to UI style and the style words. The fidelity pass measures only
 what the reference shows; the brief says which surfaces that is, so a GUI-only reference does not
 imply a world likeness claim.
 
@@ -110,12 +138,12 @@ the first open question. Round one is how a vague prompt gets built up to the fu
 probe for what is missing, then construct the brief from the answers.
 
 - **Question 1 first, in the shape the placeholder stands for:** the game idea or link, and the
-  four shots (a wide shot of the play area, one with the HUD visible, a title or menu screen, a sky
+  four shots (a wide shot of the play area, one with the HUD visible, the lobby or a menu, a sky
   or VFX moment). Say why in one sentence: without them, likeness can only be guessed, not
   measured. If the prompt names no game or genre at all, the idea is part of this question, because
   the feature checklist (question 3) cannot be offered until a genre exists.
-- **Then the rest of the round:** features, players, and interface tone (nothing attached shows
-  the HUD). Spend is settled: the prompt authorizes it and uncapped is the default. That is four,
+- **Then the rest of the round:** features, players, and UI style (nothing attached shows
+  the HUD; with no genre yet, offer the genre-neutral choice from "Style choice"). Spend is settled: the prompt authorizes it and uncapped is the default. That is four,
   inside the ceiling; ask them in one round, not two.
 - **Do not write `.forgegui-fidelity` yet.** The prompt opts in, the reference is pending. Write
   `opted_in` when the reference arrives in the answer; a "none" answer settles the pass as
@@ -157,7 +185,7 @@ Ask when the prompt:
 
 Do not ask when the prompt is a bug report, a specified tweak ("make the buttons flat dark bars"),
 "continue", or anything whose answer is already in `decisions`. Do not ask about taste you can
-resolve from the recorded interface tone and reference. Do not ask the same question twice in a
+resolve from the recorded UI style and reference. Do not ask the same question twice in a
 project, in any wording.
 
 ## Record the answers
@@ -169,6 +197,6 @@ start of every prompt, before deciding whether to ask anything.
 ## After the answers
 
 Play back a brief of three to five lines: what you will build, what is explicitly out, the
-reference and interface tone, and the planned generation count. The brief is notice, not a second
+reference and UI style, and the planned generation count. The brief is notice, not a second
 gate, when spend was authorized; spend is uncapped by default, so only a cap the user set and the
 plan exceeds turns it into a question.

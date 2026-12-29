@@ -8,15 +8,21 @@ whole build happens in around that loop.
 
 ## 1. Turn the ask into a target you can measure
 
-A vague prompt names a genre, not a game. Before planning assets, get something concrete to aim at: a video,
+A vague prompt names a genre, not a game. Before planning assets, read `references/genres.md`
+for that genre's first 30 s, loop, ladder, world and look; the user's references win. Get
+something concrete to aim at: a video,
 screenshots, an existing experience. Then measure it into a **look-spec**, a short file in the project with:
 
 - **Scale.** Pick one anchor object, decide its size in studs, and derive everything else from the reference's
   real dimensions. One build set the car at 12 studs long, giving one stud = 9.83 reference units, and every
   wall, goal mouth and pad position came from that factor rather than from eyeballing.
 - **Palette.** Six to twelve hexes sampled from frames, named by role (`team-blue`, `hud-dark`, `sky-day`),
-  which also become the manifest's `palette` and the style card in every prompt (`SKILL.md` §3).
-- **HUD.** Positions and sizes as screen fractions, so they survive any viewport.
+  which also become the manifest's `palette` and the style card in every prompt but the sky's (`SKILL.md` §3).
+- **HUD.** Positions and sizes as screen fractions, so they survive any viewport. Name the style
+  from `references/ui-styles.md` and primary HUD archetype from `references/hud-layouts.md`;
+  record eight role hexes (`references/ui-palettes.md`), a font pair and the signature. Keep these
+  here and in the manifest's `decisions` entry with topic `style` (`references/intake.md`), not in
+  new fields or `art_direction`; only GUI prompts use them.
 - **Camera and motion.** Follow distance, FOV, top speed, jump height, respawn timing, whatever the genre lives
   on, as numbers with a note saying which are measured and which are estimates to tune.
 - **The asset list** (`SKILL.md` §2) written before any spend, with the source of each item.
@@ -52,7 +58,7 @@ Decision point: for a small addition to an existing game, the grey-box is the ex
 - **One asset per distinct object, duplicated for repeats.** A stand section placed twenty times beats fifty
   unique seats. One build's ledger had a wall rib placed 56 times, a small boost pad 28 times, a wheel 8 times,
   from one generation each. Scripts do the placement, so the count is a loop variable, not a spend.
-- **Carry a style card in every prompt** (`SKILL.md` §3): the palette hexes, shading, line weight, material
+- **Carry a style card in every prompt but the sky's** (`SKILL.md` §3): the palette hexes, shading, line weight, material
   feel, proportions, appended after the content words and unchanged between assets. That is what makes twenty
   generations read as one game.
 - **Single-object reference images only for 3D.** A scene concept passed to `generation_model_3d` returns the

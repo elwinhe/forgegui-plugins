@@ -30,7 +30,7 @@ explain in the report.
 | `clutter_unchecked` | warning | Props were listed in `clutter`, but the adapter has no `box`, so none was tested |
 | `art_background` | error | Generated art has a visible Roblox background behind it |
 | `art_stroke` | error | A `UIStroke` draws a rectangle around art that already has its own rim |
-| `bordered_icon` | error | An icon sits in a small chip that has a stroke or fill |
+| `bordered_icon` | error | An icon sits in a small chip that has a stroke or fill. A `ScaleType.Tile` image that fills its parent is a surface texture (studs, halftone) and is not reported |
 | `icon_on_plate` | error | An icon is laid on other framed art (a plate), so it is framed twice |
 | `stroke_in_framed_art` | error | A stroked container or label sits inside art that already frames it |
 | `text_overflow` | warning | Visible text does not fit its box |

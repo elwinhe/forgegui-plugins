@@ -13,7 +13,7 @@ Do this once, before the first paid visual generation, not per asset:
 1. If the manifest has a pin, call `style_get` with its `style_id` and `version: style_version` and preserve that revision when it still matches the project. Otherwise use `style_list` to find candidates, then `style_get` to inspect their briefs and reference images: list results contain identity metadata and `current_version`, not the brief. Reuse a matching identity rather than recreating it. Follow the manifest's stale-pin rule; do not discard a pin on a transient error or silently advance it to the latest revision.
 2. No match: `style_create` with
    - `name` — short and stable (≤ 120 chars), e.g. `"Crystal Mine — warm low-poly"`.
-   - `detailed_brief` (≤ 8000 chars) — the intake style answer plus the manifest's `art_direction`, `palette` words, and `material_language`, written as full sentences. This brief is the reusable style contract; write it as carefully as a generation prompt.
+   - `detailed_brief` (≤ 8000 chars) — the look words of the intake style answer (never its HUD archetype, fonts or signature: the identity also goes on models) plus the manifest's `art_direction`, `palette` words, and `material_language`, written as full sentences. This brief is the reusable style contract; write it as carefully as a generation prompt.
    - `reference_asset_ids` — up to 4 account-owned image UUIDs or image-backed `mcp-artifact:<job>:<index>` references, as supported by the live schema. `style_create` and `style_revise` copy and register image artifacts at write time, deduplicating by owner and SHA-256; an existing image artifact does not need a separate upload. Every reference must resolve to an image: finished `generation_model_3d` artifacts and audio are invalid, even when their identifier format is valid. Use a concept image or the written brief instead.
 3. Map the returned `id` to manifest `style_id` and returned `version` to `style_version` (also the selected revision returned by `style_get`). Pass the pair together only on generation calls whose live schema supports it; the inspected contract exposes it on `generation_model_3d` and `generation_image`. `generation_gui` has no style-identity fields: use the existing prompt and compatible image-reference flow there.
 
@@ -27,7 +27,7 @@ A pasted or local image is not a reference until it is an owned asset. When the 
 
 On `generation_model_3d` and `generation_image`, only when their live schemas show the fields:
 
-- Pass `style_id` and `style_version` from the manifest on every call. Together or neither — never one.
+- Pass `style_id` and `style_version` from the manifest on every call but a sky's (`references/skybox.md`). Together or neither — never one.
 - `style_brief` (≤ 4000 chars) and `style_reference_asset_ids` (≤ 4) are per-call *additions* layered on the pinned identity — for one asset that needs an extra nuance ("this one is ceremonial, gilded"). They are rejected without `style_id`/`style_version`. They do not modify the saved identity.
 - All references must resolve to images; finished model artifacts are invalid in either array. Content references describe *this object*; style fields describe the world. Do not duplicate an ID across both. Inspect the pinned revision's saved references before adding per-call references.
 - `game_style` remains the routing type and is unchanged by any of this.

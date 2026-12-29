@@ -4,11 +4,13 @@ Pick one named style per game and write it into the look-spec (`references/showc
 with a HUD archetype (`references/hud-layouts.md`), palette and two fonts; never reuse the last
 game's style by accident. The user's references win. A style is 8 colours, a motif, a radius,
 a stroke, a font pair, a lip depth and one or two signature details. Store the style name,
-archetype, eight role hexes, font pair and signature in the manifest's `art_direction` and a
-`decisions` entry with topic `style`; colour meaning is in `references/ui-palettes.md`, art in
+archetype, eight role hexes, font pair and signature in the look-spec and a `decisions` entry with
+topic `style`, and use them only in GUI prompts. Never put them in `art_direction`, which goes into
+model and material prompts too; colour meaning is in `references/ui-palettes.md`, art in
 `references/gui-art.md`.
 
-Sizes are px at 1280 × 720. "Lip": the darker bottom band of a face gradient. Build native
+Sizes are px at 1280 × 720. "Lip": the darker bottom band of a face gradient. Gradient hexes are the
+colours to show, so the face under a UIGradient is white (`references/ui-palettes.md`). Build native
 primitives with Frames, UICorner, UIGradient, UIPadding, UIShadow and UIStroke with
 ApplyStrokeMode Border for edges or Contextual for text. Shadows, rims and glows belong to the
 style's edge, applied once per element. Chamfers and slants use a 9-slice ImageLabel
@@ -42,7 +44,7 @@ custom signature motion uses client tweens on a separate UIScale or visual child
 
 | Part | Build |
 |---|---|
-| Face | Frame, BackgroundColor3 = base hue, fully saturated |
+| Face | Frame, BackgroundColor3 = white (`Color3.new(1, 1, 1)`): the gradient multiplies it, so a coloured face darkens both stops |
 | Gradient | UIGradient Rotation 90, top about +20 % lighter, bottom the base: lime #BAFE3F → #67F420, blue #00E8EA → #02A2EE, orange #FFA205 → #FF7E02 |
 | Studs | ImageLabel with an owned or generated studs texture, Size (1, 0, 1, 0), ScaleType Tile, TileSize 48 × 48 (12 px a stud, 4 to 5 up a 55 px slab), ImageColor3 a darker tint of the base, ImageTransparency 0.75 to 0.85; on a dark panel a lighter tint at 0.9 |
 | Outline | UIStroke 3 px (Border, ZIndex 1), a very dark tint of the base, never black: lime #0A524A, blue #1D4E9D, orange #604228 (about 2 px at 720p on the reference) |
@@ -52,6 +54,10 @@ custom signature motion uses client tweens on a separate UIScale or visual child
 | Label | FredokaOne or LuckiestGuy, white, 55 to 60 % of the slab height, UIStroke 3 px in the outline colour (Contextual, LineJoinMode Round) plus a hard 3 px text shadow straight down (UIShadow Mode = Text, BlurRadius 0) in that colour |
 | Icon | a generated 3D icon with its own navy outline (`references/gui-art.md`), 1.3 × the slab height on wide slabs, Rotation -8, overhanging the left end and top |
 | Shadow | UIShadow 4 px down, BlurRadius 6, ink at about 0.55 |
+
+`UiCheck` reads a full-size ScaleType Tile image as the face's texture, not an icon or a frame. A square
+studded tile is its button's own face: set `UiCheckIgnore = true` on that tile, or the sticker on it is
+reported as `bordered_icon`.
 
 Set these instance properties in Studio Edit mode, then clone the styled slab for other hues
 and sizes. Every slab, rail tile, header, card and price button uses this construction once.
@@ -234,10 +240,13 @@ the first frame; LocalScripts add motion and live state only. Verify both Edit a
 
 ## Styles by genre
 
+This table is the only place a genre's styles are set; `references/genres.md` names its rows. Intake
+offers the first choice and the first two alternatives.
+
 | Genre | First choice | Alternatives |
 |---|---|---|
 | any genre in the stud style | Stud Slab (construction above) | its variations, Clean Cartoony |
-| pet and collect sim | Chunky Sim | Stud Slab, Clean Cartoony, Front-page Cartoony |
+| pet and collect sim | Chunky Sim | Stud Slab, Clean Cartoony, Front-page Cartoony, Pastel Soft |
 | training "+1", obby | Candy Tab | Stud Slab, Glossy Bubble |
 | tycoon, farm, cozy | Garden Craft | Timber Frame, Chunky Sim |
 | RNG and collection | Chunky Sim | Front-page Cartoony, Glossy Bubble, Neon Outline |

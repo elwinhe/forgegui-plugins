@@ -1,7 +1,7 @@
 # UI palettes: role colours, rarity ladders and themes
 
 Which colours a HUD uses and why. Every button and card colour means one thing in every game; the
-theme changes the surfaces, the fonts and the mood around them. Record the chosen theme in the look-spec and the manifest's `art_direction` and `palette`;
+theme changes the surfaces, the fonts and the mood around them. Record the chosen theme in the look-spec, the manifest's `palette` and its `decisions` entry with topic `style`;
 keep roles, rarity, fonts and panel colours in one shared local token table, and apply them to
 Studio instances in Edit mode. Full per-style palettes are in `references/ui-styles.md`. The
 user's references win. Sizes are px at 1280 × 720.
@@ -21,9 +21,12 @@ keep each action's meaning consistent within the game and label it in words as w
 
 ## Role palette (bright, cartoon and simulator games)
 
-Each role is a gradient from top to bottom with a near-black outline in the same hue. Set BackgroundColor3 on the face,
-UIGradient Color and Rotation 90 for the gradient, and UIStroke with ApplyStrokeMode Border
-for the outline. For framed generated art, put the edge in the art and add no extra UIStroke
+Each role is a gradient from top to bottom with a near-black outline in the same hue. Set the face's
+BackgroundColor3 to white, UIGradient Color and Rotation 90 for the gradient, and UIStroke with
+ApplyStrokeMode Border for the outline. A UIGradient multiplies the colour under it, so a coloured
+face tints both stops twice (#00E8EA → #02A2EE on a #02A2EE face shows as #0093DA → #0067DE); only a
+flat role puts its colour in BackgroundColor3. Gradient text needs a white TextColor3 and gradient
+images a white ImageColor3 for the same reason. For framed generated art, put the edge in the art and add no extra UIStroke
 (`references/gui-art.md`).
 
 | Role | Means | Top | Bottom | Outline |
@@ -49,7 +52,7 @@ for the outline. For framed generated art, put the edge in the art and add no ex
 
 Grey → green → blue → purple → gold/orange → red → rainbow, the same order in every game. The slot
 shows the rarity, not a repainted item. Keep the order and slot gradients in the
-shared token table; apply the slot's UIGradient and a matching rarity label. Keep them in
+shared token table; apply the slot's UIGradient on a white face and a matching rarity label. Keep them in
 every game; shift a rarity only when the game's palette needs it, never reorder the ladder.
 
 | Rarity | Slot gradient (top → bottom) | Extra |
@@ -64,7 +67,8 @@ every game; shift a rarity only when the game's palette needs it, never reorder 
 | Locked | 60 % black overlay + padlock, silhouette still visible | - |
 
 The same colour means the same rarity on the card, the hatch reveal, the index, the world drop's
-light and its particles (use the same colour sequence for lights and particles).
+light and its particles. `ParticleEmitter.Color` takes the slot's ColorSequence; `PointLight.Color`
+takes one Color3, so give the light one stop (`sequence.Keypoints[1].Value`) or tween its Color3.
 
 ## Themes as token sets
 
@@ -102,7 +106,10 @@ corner radius, a stroke, a font pair and a lip depth.
 ## Checks
 
 - Check every generated GUI image against the recorded palette before placing it, using
-  `references/tools/palette_check.py` and a visual comparison.
+  `references/tools/palette_check.py` and a visual comparison. Pass the shared token table's role,
+  currency and rarity hexes as well: `--project forgegui-project.json --palette "<those hexes>"` adds
+  them to the project palette. Without them the check flags a green buy button in a blue and gold
+  theme, and `--fix` repaints it. Keep the originals.
 - Screenshot the HUD over the brightest and darkest part of the map: every label still readable.
 - No two roles share a colour; no gradient runs dark at the top; one screen stays within its hue
   budget.

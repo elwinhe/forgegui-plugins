@@ -42,19 +42,23 @@ numbered format in `SKILL.md`. Every question carries likely options and your re
 
 ### Style choice (question 2)
 
-The user's references win, and question 1 stays first. Use the matching genre row; when it has
-fewer than two alternatives, offer all it lists rather than inventing more. For a theme-led genre
+The user's references win, and question 1 stays first. Use the matching genre row: its first choice
+and first two alternatives. When it has fewer than two, offer all it lists rather than inventing more. For a theme-led genre
 such as tower defense, choose the row for its theme. For example, an obby offers:
 
 - [x] Candy Tab (recommended)
 - [ ] Stud Slab
 - [ ] Glossy Bubble
 
-Keep "name a game whose menus you like" as the free answer. If the reference already settles the
+Keep "name a game whose menus you like" as the free answer. When the prompt names no genre yet, the row
+is unknown, so offer "the usual style for the genre you pick" as the recommended choice in the same
+round. Once the answer names the genre, use that row's first choice and say which style it is in the
+brief; do not ask a second time. If the reference already settles the
 look, record that choice without asking again. Resolve the HUD archetype from
-`references/hud-layouts.md` for the selected loop and devices. Record the style name, HUD
+`references/hud-layouts.md` ("Archetype by genre") for the selected loop and devices. Record the style name, HUD
 archetype, eight hexes by role (bg, bg2, panel, panel2, stroke, accent, accent2, text), font pair and
-signature in the existing `art_direction` text and the look-spec; the hexes also go in `palette`.
+signature in the look-spec; the hexes also go in `palette`. Keep all of it out of `art_direction`:
+that describes the world and goes into model and material prompts, which must not ask for a HUD.
 Append an existing-format `decisions` record with `asked`, `topic: "style"`, `answer` containing
 those choices, and `by` identifying the source (`user` or accepted `defaults`). Do not add
 manifest fields or record an unaccepted recommendation as a user answer.
@@ -75,7 +79,7 @@ Read `references/genres.md` for every genre, including tycoon, simulator and obb
 and Ladder lines into the multi-select checklist, using the Loop and World lines where a Ladder
 line is absent. Cover the brief-table genres too (fighting, shooter, survival, fantasy adventure,
 sports, roleplay, tower defense and retro); derive their screens from the cited HUD archetype in
-`references/hud-layouts.md` and their progression from the brief's loop. Keep the shooter
+`references/hud-layouts.md` and their progression from that table's Loop and ladder column. Keep the shooter
 checklist above as its supplement. Do not silently add features beyond the selected checklist.
 
 **How the game starts is not a checklist item.** A game shows at most a short loading screen, then
@@ -139,7 +143,7 @@ probe for what is missing, then construct the brief from the answers.
   measured. If the prompt names no game or genre at all, the idea is part of this question, because
   the feature checklist (question 3) cannot be offered until a genre exists.
 - **Then the rest of the round:** features, players, and UI style (nothing attached shows
-  the HUD). Spend is settled: the prompt authorizes it and uncapped is the default. That is four,
+  the HUD; with no genre yet, offer the genre-neutral choice from "Style choice"). Spend is settled: the prompt authorizes it and uncapped is the default. That is four,
   inside the ceiling; ask them in one round, not two.
 - **Do not write `.forgegui-fidelity` yet.** The prompt opts in, the reference is pending. Write
   `opted_in` when the reference arrives in the answer; a "none" answer settles the pass as

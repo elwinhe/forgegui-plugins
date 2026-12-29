@@ -6,9 +6,9 @@ needs, its juice moments and what you build for it. Use the brief and the look-s
 in that order. Every game's world and systems are built for it; reusable modules are tools,
 never a template, and the user's references win. Restyle, re-icon and rename reused UI for this
 game; maps are always built for the game. Games are described by their patterns only: no game
-names, logos or branded UI. **World:** lines give the map pattern. **Look:** lines give UI style
-choices from `references/ui-styles.md` (first choice, then alternatives) and the HUD archetype
-number from `references/hud-layouts.md`. They are the fallback when the brief and the user's
+names, logos or branded UI. **World:** lines give the map pattern. **Look:** lines name
+the genre's row in `references/ui-styles.md` ("Styles by genre") and in `references/hud-layouts.md`
+("Archetype by genre"); those two tables alone set the style and the HUD. They are the fallback when the brief and the user's
 references find nothing usable; the user's references win.
 
 ## Simulator (collect, sell, upgrade, rebirth)
@@ -31,7 +31,7 @@ areas, rebirth and pets; a map of themed areas from the look-spec's layout; a ra
 - **World:** spawn hub with egg stands in an arc facing spawn, zones behind gates labelled with
   their cost, colour-coded green → orange → purple → rainbow; one zone built from the collectible;
   a beamed or neon landmark beyond the first gate.
-- **Look:** Chunky Sim (or Stud Slab, Pastel Soft); HUD 2, corner-light, currency mid-left.
+- **Look:** style row `pet and collect sim`; HUD row `simulator, training "+1", tycoon`.
 - **Read:** area gates with prices and safe arrivals; a sell destination that empties the backpack;
   rebirth with a growing price, a reset and a permanent multiplier; pets with shown egg odds and equip limits.
 
@@ -46,7 +46,7 @@ areas, rebirth and pets; a map of themed areas from the look-spec's layout; a ra
 - **Juice:** "+N" popups per tick, tier-coloured station effects, a big moment on each new tier.
 - **World:** a row of stations rising in tier colour toward a tall landmark; studs only as a
   colour-blocked surface, never a bare studded baseplate.
-- **Look:** Candy Tab (or Stud Slab, Glossy Bubble); HUD 2.
+- **Look:** style row `training "+1", obby`; HUD row `simulator, training "+1", tycoon`.
 - **Read:** training ticks and station requirements; rebirth with a growing price, a reset and a
   permanent multiplier; rarity-coloured effects from `references/ui-palettes.md`.
 
@@ -72,7 +72,7 @@ and hazards; a slim HUD: stage, progress, skip.
   moves into the player, and a conveyor's direction drawn on its surface.
 - **World:** vertical, one colour per section, checkpoints on wide coloured pads, a goal beam into
   the sky visible from the lobby; height 0 to 150+ studs.
-- **Look:** Candy Tab (or Stud Slab, Glossy Bubble); HUD 2 with 11 (stage as objective text).
+- **Look:** style row `training "+1", obby`; HUD row `obby, tower`.
 - **Read:** sightlines, fall recovery, and moving obstacles with predictable warning and timing.
 
 ## Tycoon (build a base that earns)
@@ -92,7 +92,7 @@ Build: plots, a claim pad, droppers, conveyors, collectors and buy buttons; plot
 - **World:** identical plots in a grid along a road, each with a collect pad, a cash terminal and
   buy pads named on the wall above; the shared hub holds the shop and leaderboards filled from real
   scores.
-- **Look:** Garden Craft (or Timber Frame, Chunky Sim); HUD 2.
+- **Look:** style row `tycoon, farm, cozy`; HUD row `simulator, training "+1", tycoon`.
 - **Numbers:** price growth per button 1.15 to 1.4; each machine pays back its price in 30 to
   90 s of income early on, longer later.
 
@@ -110,8 +110,7 @@ Build: plots, a claim pad, droppers, conveyors, collectors and buy buttons; plot
   rare results, auras on the character for the best items.
 - **World:** the roll altar or egg arc is the spawn's spectacle object, emissive, with odds
   boards beside it; zones as in Simulator.
-- **Look:** Chunky Sim (or Glossy Bubble, Neon Outline); HUD 2, with 9 for the index and 13 for
-  reveals.
+- **Look:** style row `RNG and collection`; HUD row `pet sim, RNG and collection`.
 - **Rules:** odds shown before any paid roll and rolled on the server from the same list.
 
 ## Round-based (minigames, survival, elimination)
@@ -128,7 +127,7 @@ lobby in this game's setting, a timer-and-state HUD; fights need server-owned da
   spotlight in the lobby.
 - **World:** a lobby with the leaderboard and a portal per mode; arenas symmetric for teams, high
   ground in the middle, a few large cover pieces, neutral floors so effects own the colour.
-- **Look:** Glossy Bubble (or Candy Tab, Chunky Sim); HUD 7 in the lobby, 4 in rounds.
+- **Look:** style row `round-based minigames`; HUD row `round-based minigames`.
 
 ## Horror
 
@@ -144,7 +143,7 @@ Build: an objective chain, item pickups and the threat's behaviour as server mod
 - **World:** one light per room, a strict palette per area plus one accent light, corridors 8 to
   12 studs with a sightline breaker every 15 to 25, a landmark room every 3 to 5 corridors; colour
   only for danger or exit.
-- **Look:** Terminal Tape (or Survival Grit); HUD 5, diegetic minimal.
+- **Look:** style row `horror`; HUD row `horror, escape`.
 
 ## Racing
 
@@ -158,8 +157,7 @@ racing line; a speed, position and lap HUD.
   speed.
 - **World:** repeating verticals (lamps every 30 to 40 studs, guardrails, a tree wall) toward a
   hazy vanishing point; tyre marks and debris stay on the track.
-- **Look:** Cartoon Racing (or Broadcast Sport, Neon Outline); HUD 4 for position and lap, 6 on
-  phones.
+- **Look:** style row `racing`; HUD row `racing`.
 
 ## Throw for distance ("throw a ___", launch for distance)
 
@@ -184,8 +182,7 @@ Not a collect-and-sell simulator: the throw is the whole loop.
   launcher; a sign every 100 studs and an arch every 500; themed sections (meadow, beach, desert,
   snow, space) each with its multiplier on a sign; props beside the runway only; a 150 to 200
   stud landmark past the end, seen from the launcher; a hub board of best distances.
-- **Look:** Chunky Sim (or Front-page Cartoony, Candy Tab); HUD 2 with the meter bottom centre, 13
-  for crate reveals.
+- **Look:** style row `throw for distance`; HUD row `throw for distance`.
 - **Shop:** 2× Power pass, Auto-Throw pass, Lucky pass (rare throwables twice as likely), a timed
   2× Cash product, crates.
 - **Read:** a server-owned throw and landing reward; a best-distance leaderboard (a best, not a
@@ -194,16 +191,16 @@ Not a collect-and-sell simulator: the throw is the whole loop.
 
 ## More genres in brief
 
-| Genre | World | Look |
-|---|---|---|
-| Fighting, battlegrounds | grey or tan plaza 400 to 600 studs in a 60 to 120 stud cliff bowl; landmarks on the rim, middle open; destruction is the scenery | Slant Fighter (or Dark Pro, Neon Outline); HUD 3 |
-| Shooter, sci-fi | rooms facing one spectacle object (10 to 40× character height), neon strips leading to it, wall screens showing state; neutral cover | Holo Instrument (or Neon Outline, Dark Pro); HUD 4 |
-| Survival | base in a clearing ringed by 60 to 80 stud trees, mountains behind; warm interior `#FFB15C` against cool exterior `#A9C4E0`; a colour grade per biome | Survival Grit (or Timber Frame, Brass Gear); HUD 1 |
-| Fantasy adventure | town hub with every service in one 120° view, roads to biomes with their own sky and fog; castle, waterfall or giant tree landmarks | Gothic Gold (or Parchment Scroll, Painterly Minimal); HUD 1, 11 for quests |
-| Sports | hub hall with several courts; dark venue, spotlit field, crowd tiers, a backdrop that names the place | Broadcast Sport (or Slant Fighter); HUD 4 |
-| Roleplay, town | the road network is the skeleton, a skyline at the end of the main road, 1 prop per 8 to 10 studs of kerb, wires or bunting overhead | Pastel Soft (or Glass Vivid, Candy Tab); HUD 12 |
-| Tower defense | a winding path 8 to 14 studs wide, a glowing red frame on the enemy spawn, a landmark base at the far end | the style of its theme (cartoon: Chunky Sim); HUD 10 |
-| Retro, 2D | flat colour-blocked stages, one hue per level | Pixel Retro |
+| Genre | Loop and ladder | World | Look |
+|---|---|---|---|
+| Fighting, battlegrounds | find an opponent → trade combos → win → earn and pick the next fight; ladder: movesets or characters, ranks, skins | grey or tan plaza 400 to 600 studs in a 60 to 120 stud cliff bowl; landmarks on the rim, middle open; destruction is the scenery | style row `fighting, battlegrounds`; HUD row `battlegrounds, fighting, boxing` |
+| Shooter, sci-fi | pick a loadout → fight for the objective → results pay XP → better loadout; ladder: levels, weapon unlocks, ranks | rooms facing one spectacle object (10 to 40× character height), neon strips leading to it, wall screens showing state; neutral cover | style row `shooter, sci-fi`; HUD row `shooter, sci-fi PvE, raids` |
+| Survival | gather by day → craft and build → hold out at night → explore further; ladder: tool and base tiers, new biomes, days survived | base in a clearing ringed by 60 to 80 stud trees, mountains behind; warm interior `#FFB15C` against cool exterior `#A9C4E0`; a colour grade per biome | style row `survival`; HUD row `survival` |
+| Fantasy adventure | take a quest → travel and fight → loot and level up → a harder region; ladder: levels, gear tiers, regions, bosses | town hub with every service in one 120° view, roads to biomes with their own sky and fog; castle, waterfall or giant tree landmarks | style row `fantasy RPG, adventure`; HUD row `RPG, dungeon, fantasy adventure` |
+| Sports | join a match → score → results pay → better gear or skills; ladder: wins, ranks, gear and cosmetics | hub hall with several courts; dark venue, spotlit field, crowd tiers, a backdrop that names the place | style row `sports`; HUD row `sports` |
+| Roleplay, town | pick a role or job → do its tasks → earn → buy homes, vehicles and outfits; ladder: job tiers, owned places, collections | the road network is the skeleton, a skyline at the end of the main road, 1 prop per 8 to 10 studs of kerb, wires or bunting overhead | style row `roleplay, town, cute`; HUD row `roleplay, town` |
+| Tower defense | place units → survive a wave → earn → upgrade and place more; ladder: harder maps, unit unlocks and upgrades | a winding path 8 to 14 studs wide, a glowing red frame on the enemy spawn, a landmark base at the far end | the style row of its theme (cartoon: Chunky Sim); HUD row `tower defense` |
+| Retro, 2D | clear a stage → collect → a harder stage; ladder: stages and worlds, high score, unlocks | flat colour-blocked stages, one hue per level | style row `retro, 2D`; HUD row `retro, 2D` |
 
 ## Every genre
 

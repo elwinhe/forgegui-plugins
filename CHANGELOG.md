@@ -2,11 +2,13 @@
 
 ## 1.9.8 — production
 
-- Game planning now uses genre guides for the first 30 seconds, loop, progression, UI and world, plus 24 named UI styles, 13 HUD archetypes and colour-role palettes (FOR-1406). Intake offers named styles by genre and records the selected style and HUD through existing manifest fields.
+- Game planning now uses genre guides for the first 30 seconds, loop, progression, UI and world, plus 24 named UI styles, 13 HUD archetypes and colour-role palettes (FOR-1406). Intake offers named styles by genre and records the selected style and HUD in the look-spec and a `decisions` entry; only GUI prompts use them, so model and material prompts never ask for HUD parts. One table sets each genre's styles and one its HUD.
 - Ports four internal builder references as Roblox Studio guidance, including Stud Slab construction, native instance properties and the plugin's existing art, motion and UI-check utilities. UI passes and GUI prompts carry the chosen palette, motif, radius and signature; generated framed art keeps its own rim.
 - Games open into their lobby or start area after at most a short loading screen (FOR-1422). The shooter checklist no longer recommends a startup sequence and a title screen, the lobby HUD layout no longer starts from a big PLAY button, and a title or deploy screen is built only when the user asks for one or their reference shows a deploy screen.
 - Skies are prompted only by their own content: time of day, weather, clouds, colours, mood, and sun or moon (FOR-1643). The style card, `art_direction`, style references and style identity stay out, so a stud game's prompt no longer asks for studs in its sky. A sky look the user asks for, or their reference shows, still goes in.
-- Ships all four references in Claude, OpenAI and Codex packages. No image assets, runtime code, MCP endpoints or backend contract changes; the OpenAI staging preview keeps its `1.9.0-beta.1` label.
+- `UiCheck` treats a tiled image that fills its parent as a surface texture, so a Stud Slab's studs no longer fail the UI pass as `bordered_icon` or count as a frame around the slabs on them.
+- `references/ui-motion.md` gains the reward reveal timeline, and the HUD checks switch Studio to a phone with `StudioDeviceSimulatorService` instead of assuming a phone capture.
+- Ships all four references in Claude, OpenAI and Codex packages. No image assets, MCP endpoints or backend contract changes; the OpenAI staging preview keeps its `1.9.0-beta.1` label.
 
 ## 1.9.7 — production
 

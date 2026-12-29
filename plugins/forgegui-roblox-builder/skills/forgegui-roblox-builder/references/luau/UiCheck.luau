@@ -77,6 +77,18 @@ local function pixels(object: any): (number, number)
 	return object.Size.X.Offset, object.Size.Y.Offset
 end
 
+-- A tiled image that fills its parent (studs, halftone) is that parent's surface
+-- texture: neither an icon in a chip nor art that frames what sits on it.
+local function isTexture(object: any): boolean
+	local scaleType, parent = object.ScaleType, object.Parent
+	if not isImage(object) or scaleType == nil or scaleType.Name ~= "Tile" or not isGuiObject(parent) then
+		return false
+	end
+	local width, height = pixels(object)
+	local pw, ph = pixels(parent)
+	return pw > 0 and ph > 0 and width >= pw * 0.95 and height >= ph * 0.95
+end
+
 -- An enabled stroke drawn around the element's box. On text elements only a
 -- Border-mode stroke counts; a Contextual one outlines the glyphs.
 local function borderStroke(object: any): any?
@@ -102,7 +114,7 @@ local function framingArt(container: any): any?
 		return nil
 	end
 	for _, child in ipairs(container:GetChildren()) do
-		if isImage(child) and child.Visible ~= false then
+		if isImage(child) and child.Visible ~= false and not isTexture(child) then
 			local cw, ch = pixels(child)
 			if cw >= pw * 0.95 and ch >= ph * 0.95 then
 				return child
@@ -118,6 +130,9 @@ local function checkImage(report: Report, object: any, options: Options)
 	end
 	if borderStroke(object) then
 		add(report, "art_stroke", "error", object, "a UIStroke draws a rectangle around art that already has its own rim; remove it.")
+	end
+	if isTexture(object) then
+		return
 	end
 	local width, height = pixels(object)
 	local parent = object.Parent

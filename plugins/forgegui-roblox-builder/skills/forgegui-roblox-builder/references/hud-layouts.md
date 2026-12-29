@@ -21,9 +21,11 @@ unless px are given; pixel sizes are px at 1280 × 720. The user's references wi
 - Replace the core hotbar from a LocalScript:
   `StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)`. It is client only; a server
   call does nothing.
-- Core health: set `Humanoid.HealthDisplayType` (DisplayWhenDamaged in crowded games,
-  AlwaysOff when you draw your own) and put your own bar somewhere else. Hiding
-  CoreGuiType.Health alone is not evidence that the TR corner is clear; verify it in Studio.
+- Core health is two bars. `Humanoid.HealthDisplayType` sets the one over each character
+  (DisplayWhenDamaged in crowded games, AlwaysOff when you draw your own).
+  `StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, false)` from a LocalScript hides the one in
+  the TR corner. When you draw your own health, do both, then take damage in Play and check that only
+  your bar shows.
 - Keep each ScreenGui inside the safe area: `ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets`
   (clear of the top bar) or `DeviceSafeInsets` (notches only), with `ClipToDeviceSafeArea = true`;
   GetGuiInset reads the current top bar's size (58 px in the reference) when you place by hand.
@@ -87,7 +89,8 @@ BL key hints (desktop)  BC quest pill over XP / next-zone bar   BR event timer
   orange, about 188 × 55); TR a spin wheel with "Spin 0x"; TL under the top bar a dark product
   callout card; ML a two-column rail of 70 px hue-tinted studded tiles with a toggle slab under
   it; BL the currency as huge outlined text with its icon and a green "+" (ML on a phone); BR
-  boost icons with ×2 / ×4 / ×8 and a timed potion. Quest and zone bars are role slabs, never
+  boost icons with ×2 / ×4 / ×8 and a timed potion (on a phone BR is only for jump and action
+  buttons, so these go in a small row under the TR wheel, above 0.62). Quest and zone bars are role slabs, never
   dark pills.
 
 ### 3. Overhead and slanted bar (battlegrounds, fighting, boxing)
@@ -190,21 +193,28 @@ BL key hints (desktop)  BC quest pill over XP / next-zone bar   BR event timer
 
 - Interact pill: dark, a green "E" keycap circle and a white verb (ProximityPrompt, custom style).
 - Reveal: rotating rays behind a framed card, 1–5 stars, confetti (timeline in
-  `references/ui-motion.md`).
+  `references/ui-motion.md`, "The reward reveal").
 - Level badges: "LV 1" white; "MAX" with a yellow → orange UIGradient and a black stroke.
 
 ## Archetype by genre
 
+This table is the only place a genre's archetype is set; `references/genres.md` names its rows. Take
+the primary, then at most two of the add-ons.
+
 | Genre | Primary | Add |
 |---|---|---|
-| RPG, dungeon, adventure | 1 | 9, 10 |
-| simulator, tycoon | 2 | 7, 13 |
-| pet sim | 2 | 9, 13 |
+| RPG, dungeon, fantasy adventure | 1 | 9, 10, 11 for quests |
+| simulator, training "+1", tycoon | 2 | 7, 13 |
+| pet sim, RNG and collection | 2 | 9 for the index, 13 for reveals |
+| throw for distance | 2, with the throw meter bottom centre | 13 for crate reveals |
 | battlegrounds, fighting, boxing | 3 | 6, 8 |
-| sci-fi PvE, raids | 4 | 8 |
+| shooter, sci-fi PvE, raids | 4 | 8 |
+| round-based minigames | 7 (lobby), 4 in rounds | - |
+| sports | 4, with score and clock in the strip | - |
+| retro, 2D | 4, with score, lives and stage in the strip | 11 |
 | horror, escape | 5 | 11 |
 | roleplay, town | 6, with a few small TR-side buttons below the list | 12 |
-| obby, tower | 7 (lobby), counters only in play | 11 |
+| obby, tower | 7 (lobby), counters only in play | 11, the stage as objective text |
 | tower defense | 10 | 9, 13 |
 | racing | 6 (vehicle) | 7 for results |
 | survival | 5 with a hotbar | 11, 9 |
@@ -230,9 +240,11 @@ meters. The user's references win; a stud brief uses Stud Slab construction with
 ```
 Hearts        Frame top left, UIListLayout horizontal, Padding 4: one ImageLabel per heart
               (full, half, empty images from one generated set), 36 to 44 px each
-Stamina       Frame beside the character: a ring of 12 to 20 small segment Frames, or a
-              radial image whose fill is a UIGradient with hard Transparency stops at the
-              fraction (Rotation sweeps it); hidden at full, shown while draining or refilling
+Stamina       Frame beside the character: a ring of 12 to 20 small segment Frames, shown up to
+              the fraction, or two half-circle Frames with ClipsDescendants, each holding the
+              ring image and a UIGradient with a hard Transparency stop at 0.5: Rotation sweeps
+              one half, then the other (rotating a gradient on one whole ring only turns the
+              gap); hidden at full, shown while draining or refilling
 Compass       Frame top centre, ClipsDescendants: a wide strip of N, E, S, W and marker icons
               whose Position.X follows the camera's heading; the objective marker sits on it
 BossBar       Frame top centre, 50 % of the screen wide: boss Name above, Track with a Fill
@@ -253,8 +265,10 @@ BossBar       Frame top centre, 50 % of the screen wide: boss Name above, Track 
   `KeyboardEnabled` false) picks the phone layout. In agent playtests TouchEnabled is false, so
   also test the phone layout by forcing it.
 - A 1280 × 720 layout on a phone (viewport about 800 × 360) shrinks to about 54 %. Height-relative
-  layouts need a UIScale of about 1.5 on the HUD root when the viewport is under 500 px tall
-  (update a separate responsive UIScale from the current viewport size).
+  layouts need a UIScale of about 1.5 when the viewport is under 500 px tall. Put it on each cluster
+  (the rail, the currency, the hotbar), anchored to its own corner or edge, and update it from the
+  current viewport size. Never put it on the full-screen HUD root: 1.5 makes an 800 px root 1200 px
+  wide and pushes the right-hand controls off screen.
 - Every touch target is at least 44 × 44 px: a UISizeConstraint with MinSize (44, 44).
 - Phone moves: currency to ML under the nav grid; abilities into an arc round jump; key hints
   hidden; BC for the hotbar only. Portrait: the 5-slot hotbar becomes a 2 × 3 grid between stick
@@ -274,14 +288,26 @@ BossBar       Frame top centre, 50 % of the screen wide: boss Name above, Track 
 
 Dense sims sit near 20 % on desktop; past the budget, move tiles behind a "More" tile or into the
 world (stalls, BillboardGuis). Tappable HUD buttons at rest: at most 8 in a simulator, 5 elsewhere;
-rail tiles at most 0.12 of the screen height. With user references, the rail has about as many tiles
+rail tiles at most 0.12 of the screen height on desktop. On a phone the 44 px minimum touch target wins
+over that cap (0.12 of a 360 px screen is only 43 px): use the 52–60 px phone buttons and fewer tiles. With user references, the rail has about as many tiles
 as theirs (flag more than their count + 2 in the visual review): merge extras into More or the hero tile.
 
 ## Checks
 
-- screen_capture at viewport desktop (1920 × 1080, 16:9 like most references) and phone: nothing
-  inside the magenta Roblox areas (TL top bar, TR list, BC backpack, phone stick and jump); the
-  centre 0.2–0.8 × 0.15–0.8 is clear at rest. Run `luau/UiCheck.luau` on both layouts
+- Check two sizes: desktop (1920 × 1080, 16:9 like most references) and a landscape phone (about
+  800 × 360). `screen_capture` has no device or size option: it photographs the Studio viewport as it
+  is, so switch the device first, from `execute_luau` in Edit or on the Client in Play, with
+  `StudioDeviceSimulatorService`: pick an id from `GetDeviceListAsync()` by its
+  `GetDeviceInfoAsync(id)` size, call `SetDeviceAsync(id)` and
+  `SetOrientationAsync(Enum.ScreenOrientation.LandscapeLeft)`, confirm
+  `workspace.CurrentCamera.ViewportSize`, and call `StopSimulationAsync()` at the end. When the
+  service is missing or errors, ask the user to pick a phone in Studio's Device Simulator toolbar; if
+  nobody can switch it, report the phone layout as not tested.
+- Nothing in a Studio capture marks Roblox's own areas. At each size, in Play, read `AbsolutePosition`
+  and `AbsoluteSize` of every visible control and compare them with the reserved zones above and
+  `GuiService:GetGuiInset()`: none in the TL top bar, TR list, BC backpack or the phone stick and
+  jump zones, no two controls overlapping, and the centre 0.2–0.8 × 0.15–0.8 clear at rest.
+- Run `luau/UiCheck.luau` on both layouts
   (`references/world-and-ui-checks.md`) for structural checks; manually assess coverage, safe zones
   and reference tile counts from captures. Compare references at matching aspect ratios, never a
   16:9 reference beside a phone capture.
@@ -289,8 +315,8 @@ as theirs (flag more than their count + 2 in the visual review): merge extras in
 - Currency reads at ML (or TC) on both captures and is the largest text; the player list is off
   when the game shows its own money; no touch target under 44 px on phone (a 90 px design tile is
   54 px there, 74 px the least).
-- The core backpack is off if you draw a hotbar; Humanoid.HealthDisplayType is set if you draw
-  health.
+- The core backpack is off if you draw a hotbar; if you draw health, `CoreGuiType.Health` is off and
+  Humanoid.HealthDisplayType is AlwaysOff.
 - HUD coverage is within the budget for the device.
 
 ## Sources

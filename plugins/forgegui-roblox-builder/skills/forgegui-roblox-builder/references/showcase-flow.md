@@ -21,8 +21,8 @@ screenshots, an existing experience. Then measure it into a **look-spec**, a sho
 - **HUD.** Positions and sizes as screen fractions, so they survive any viewport. Name the style
   from `references/ui-styles.md` and primary HUD archetype from `references/hud-layouts.md`;
   record eight role hexes (`references/ui-palettes.md`), a font pair and the signature. Keep these
-  in the manifest's existing `art_direction` text and a `decisions` entry with topic `style`
-  (`references/intake.md`), not new fields.
+  here and in the manifest's `decisions` entry with topic `style` (`references/intake.md`), not in
+  new fields or `art_direction`; only GUI prompts use them.
 - **Camera and motion.** Follow distance, FOV, top speed, jump height, respawn timing, whatever the genre lives
   on, as numbers with a note saying which are measured and which are estimates to tune.
 - **The asset list** (`SKILL.md` §2) written before any spend, with the source of each item.

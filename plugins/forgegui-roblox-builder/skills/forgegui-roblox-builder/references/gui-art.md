@@ -129,7 +129,7 @@ identical.
 
 ## Templates by type
 
-Fill `<palette>` and the style words from the chosen named style in `references/ui-styles.md`,
+Fill `<palette>` and the style words from the chosen named style (`decisions`, topic `style`) in `references/ui-styles.md`,
 with colour roles from `references/ui-palettes.md`; the user's references win. Panel and button
 prompts use its palette, motif, radius and signature instead of a generic genre look. Include the
 style's actual construction words, not just its name; the art carries its rim, with no extra
@@ -318,9 +318,12 @@ what makes a set look assembled instead of designed.
 Check it, and repair it rather than re-rolling:
 
 ```sh
-python references/tools/palette_check.py art/*.png --project forgegui-project.json
-python references/tools/palette_check.py art/*.png --project forgegui-project.json --fix
+python references/tools/palette_check.py art/*.png --project forgegui-project.json --palette "<role and rarity hexes>"
+python references/tools/palette_check.py art/*.png --project forgegui-project.json --palette "<role and rarity hexes>" --fix
 ```
+
+`--palette` adds to the project's colours. Pass the action, currency and rarity hexes the art is meant to
+use (`references/ui-palettes.md`), or `--fix` will turn a green buy button into the nearest theme hue.
 
 It judges **hue angle only** — lightness and saturation are ignored on purpose, so
 shading, highlights and a punchier accent all pass while a foreign hue fails.

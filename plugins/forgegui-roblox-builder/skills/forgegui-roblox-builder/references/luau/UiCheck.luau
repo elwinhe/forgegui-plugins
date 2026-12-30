@@ -36,6 +36,9 @@ local DEFAULT_CHIP_RATIO = 1.8
 -- An icon covering at least this share of the art behind it, on both axes, is
 -- framed by that art; smaller art on a button (a coin beside a price) is not.
 local PLATE_COVERAGE = 0.45
+-- A tiled texture covers its face's full width and at least this share of its
+-- height: a brick face leaves a plain lip along the bottom.
+local TEXTURE_MIN_HEIGHT = 0.85
 local IMAGE_CLASSES = { ImageLabel = true, ImageButton = true }
 local TEXT_CLASSES = { TextLabel = true, TextButton = true, TextBox = true }
 local BUTTON_CLASSES = { TextButton = true, ImageButton = true }
@@ -77,8 +80,8 @@ local function pixels(object: any): (number, number)
 	return object.Size.X.Offset, object.Size.Y.Offset
 end
 
--- A tiled image that fills its parent (studs, halftone) is that parent's surface
--- texture: neither an icon in a chip nor art that frames what sits on it.
+-- A tiled image that covers its parent's face (studs, halftone) is that parent's
+-- surface texture: neither an icon in a chip nor art that frames what sits on it.
 local function isTexture(object: any): boolean
 	local scaleType, parent = object.ScaleType, object.Parent
 	if not isImage(object) or scaleType == nil or scaleType.Name ~= "Tile" or not isGuiObject(parent) then
@@ -86,7 +89,18 @@ local function isTexture(object: any): boolean
 	end
 	local width, height = pixels(object)
 	local pw, ph = pixels(parent)
-	return pw > 0 and ph > 0 and width >= pw * 0.95 and height >= ph * 0.95
+	return pw > 0 and ph > 0 and width >= pw * 0.95 and height >= ph * TEXTURE_MIN_HEIGHT
+end
+
+-- A studded brick is a deliberate button face, so an icon on it is a sticker, not an
+-- icon boxed in a chip.
+local function hasTexture(object: any): boolean
+	for _, child in ipairs(object:GetChildren()) do
+		if isImage(child) and child.Visible ~= false and isTexture(child) then
+			return true
+		end
+	end
+	return false
 end
 
 -- An enabled stroke drawn around the element's box. On text elements only a
@@ -152,7 +166,7 @@ local function checkImage(report: Report, object: any, options: Options)
 	end
 	local pw, ph = pixels(parent)
 	local ratio = options.chipRatio or DEFAULT_CHIP_RATIO
-	if (borderStroke(parent) or hasFill(parent)) and pw <= width * ratio and ph <= height * ratio then
+	if (borderStroke(parent) or hasFill(parent)) and pw <= width * ratio and ph <= height * ratio and not hasTexture(parent) then
 		add(report, "bordered_icon", "error", object, ("the icon sits in a %dx%d chip with a stroke or fill; generated icons carry their own silhouette, so drop the chip or its chrome."):format(pw, ph))
 	end
 end

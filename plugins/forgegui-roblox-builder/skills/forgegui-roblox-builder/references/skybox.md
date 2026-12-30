@@ -25,7 +25,9 @@ local converter only as the explicit fallback below.
 2. **Prepare on the server (preferred).** The source must be exactly 2:1 and
    resolve to an owned image UUID or `mcp-artifact:<job UUID>:<index>`, not a local
    path, external URL, Roblox ID or provider task ID. Replace the illustrative
-   artifact reference below with the actual owned panorama reference:
+   artifact reference below with the actual owned panorama reference, and set
+   `orientation_profile` to the `id` and `version` that `asset_capabilities` reports for
+   `prepare.skybox.equirectangular`; the server refuses any other version:
 
    ```json
    {
@@ -35,7 +37,7 @@ local converter only as the explicit fallback below.
        "source_ref": "mcp-artifact:11111111-1111-4111-8111-111111111111:0",
        "projection": "equirectangular",
        "face_size": 1024,
-       "orientation_profile": { "id": "roblox-sky-cubemap", "version": 1 },
+       "orientation_profile": { "id": "roblox-sky-cubemap", "version": 2 },
        "yaw_degrees": 0
      }
    }
@@ -52,15 +54,22 @@ local converter only as the explicit fallback below.
    Preparation does not charge generation credits and **does not publish**; obey
    the live quotas and route restrictions.
 
-   Server-prepared members already follow the requested orientation profile.
-   Use their `SkyboxFt/Bk/Lf/Rt/Up/Dn` keys, never array order. Do not run
-   `sky_faces.py`, apply its `ROTATE` table, swap faces or rotate them again.
-   The inspected v1 server profile reports `studio_orientation_verified: false`;
-   a prepared bundle is not evidence of correct Studio rendering. Verify all six
-   views and report mismatches with the profile version rather than silently
-   mixing the server and local mappings.
+   **Version 1 is wrong in Studio.** It swaps `SkyboxLf` and `SkyboxRt` and leaves
+   `SkyboxUp` and `SkyboxDn` a quarter turn off, so the sky shows seams. When
+   `asset_capabilities` reports version 1, skip server preparation and use the local
+   converter in step 3. If that cannot run, prepare on the server anyway and correct the
+   faces; correct any version 1 faces you already have the same way. Use the
+   `SkyboxLf` image as Rt and the `SkyboxRt` image as Lf, and turn the Up image 90°
+   counter-clockwise and the Dn image 90° clockwise before publishing. If you cannot
+   turn images, say that the top and bottom of the sky will not line up.
 
-3. **Local fallback only.** If server preparation is absent or unavailable, and
+   **Version 2 and later** members already follow Roblox's layout. Use their
+   `SkyboxFt/Bk/Lf/Rt/Up/Dn` keys, never array order. Do not run `sky_faces.py`, apply
+   its `ROTATE` table, swap faces or rotate them again. The profile still reports
+   `studio_orientation_verified: false`, so a prepared bundle is not evidence of correct
+   Studio rendering. Verify all six views and report mismatches with the profile version.
+
+3. **Local fallback only.** If server preparation is absent, unavailable or on version 1, and
    an authorized local file/publication route exists, disclose the fallback and
    run `python3 scripts/sky_faces.py pano.png out/ --size 1024`. Do not use local
    conversion to evade an ownership/access rejection. The source must be 2:1;

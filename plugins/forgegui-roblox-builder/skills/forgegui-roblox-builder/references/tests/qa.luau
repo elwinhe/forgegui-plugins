@@ -437,6 +437,19 @@ do
 	check(auditOf(slab(studs(96, 55, TILE))).errors == 0, "a tiled studs texture on a stroked slab is not a bordered icon")
 	check(count(auditOf(slab(studs(96, 55, STRETCH))), "bordered_icon") == 1, "the same image stretched instead of tiled is still reported")
 	check(count(auditOf(slab(studs(64, 40, TILE))), "bordered_icon") == 1, "a tiled image smaller than its chip is still reported")
+	check(auditOf(slab(studs(96, 49, TILE))).errors == 0, "studs that stop above the slab's bottom lip are still its texture")
+	check(count(auditOf(slab(studs(96, 44, TILE))), "bordered_icon") == 1, "a tiled image well short of the face is still reported")
+
+	local function brick(texture)
+		return gui("TextButton", "Shop", { Text = "", BackgroundTransparency = 0, AbsoluteSize = px(75, 75) }, {
+			stroke(),
+			gui("ImageLabel", "Icon", { Image = "rbxassetid://21", ScaleType = { Name = "Fit" }, AbsoluteSize = px(56, 56) }),
+			texture,
+		})
+	end
+	check(auditOf(brick(studs(75, 67.5, TILE))).errors == 0, "an icon on a studded brick button is not a bordered icon")
+	check(count(auditOf(brick(studs(75, 67.5, STRETCH))), "bordered_icon") == 2, "stretched art under an icon is not a brick face")
+	check(count(auditOf(brick(nil)), "bordered_icon") == 1, "an icon on a plain stroked button is still reported")
 
 	local function panel(scaleType)
 		return gui("Frame", "Body", { BackgroundTransparency = 0, AbsoluteSize = px(600, 400) }, { studs(600, 400, scaleType), slab(studs(96, 55, TILE)) })

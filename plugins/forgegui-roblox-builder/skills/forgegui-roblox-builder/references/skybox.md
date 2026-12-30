@@ -57,7 +57,8 @@ local converter only as the explicit fallback below.
    **Version 1 is wrong in Studio.** It swaps `SkyboxLf` and `SkyboxRt` and leaves
    `SkyboxUp` and `SkyboxDn` a quarter turn off, so the sky shows seams. When
    `asset_capabilities` reports version 1, skip server preparation and use the local
-   converter in step 3. If that cannot run, or version 1 faces already exist, use the
+   converter in step 3. If that cannot run, prepare on the server anyway and correct the
+   faces; correct any version 1 faces you already have the same way. Use the
    `SkyboxLf` image as Rt and the `SkyboxRt` image as Lf, and turn the Up image 90°
    counter-clockwise and the Dn image 90° clockwise before publishing. If you cannot
    turn images, say that the top and bottom of the sky will not line up.

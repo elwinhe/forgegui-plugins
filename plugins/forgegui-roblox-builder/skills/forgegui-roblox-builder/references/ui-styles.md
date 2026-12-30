@@ -55,9 +55,9 @@ custom signature motion uses client tweens on a separate UIScale or visual child
 | Icon | a generated 3D icon with its own navy outline (`references/gui-art.md`), 1.3 × the slab height on wide slabs, Rotation -8, overhanging the left end and top |
 | Shadow | UIShadow 4 px down, BlurRadius 6, ink at about 0.55 |
 
-`UiCheck` reads a full-size ScaleType Tile image as the face's texture, not an icon or a frame. A square
-studded tile is its button's own face: set `UiCheckIgnore = true` on that tile, or the sticker on it is
-reported as `bordered_icon`.
+`UiCheck` reads a ScaleType Tile image that covers the face as its texture, not an icon or a frame; it
+may stop above the bottom lip. An icon laid on that studded face is a sticker, so brick buttons need no
+`UiCheckIgnore`. A stretched studs image does not count: use Tile.
 
 Set these instance properties in Studio Edit mode, then clone the styled slab for other hues
 and sizes. Every slab, rail tile, header, card and price button uses this construction once.

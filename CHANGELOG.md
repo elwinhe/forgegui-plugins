@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.9 — production
+
+- Skies line up in Studio (FOR-1193). ForgeGUI's sky preparation at orientation profile version 1 swaps the left and right faces and leaves the top and bottom a quarter turn off. `references/skybox.md` now requests the profile version that `asset_capabilities` reports, uses the local `scripts/sky_faces.py` converter while the server is on version 1, and uses server faces as they are from version 2. Before this change the example always asked for version 1, which a version 2 server refuses.
+- `UiCheck` no longer reports studded brick buttons as `bordered_icon`. A tiled texture may stop above the face's bottom lip, and an icon on a studded face counts as a sticker, so these buttons no longer need `UiCheckIgnore`. Icons in plain chips are still reported.
+- No MCP endpoint or tool contract changes. The OpenAI staging preview keeps its `1.9.0-beta.1` label.
+
 ## 1.9.8 — production
 
 - Game planning now uses genre guides for the first 30 seconds, loop, progression, UI and world, plus 24 named UI styles, 13 HUD archetypes and colour-role palettes (FOR-1406). Intake offers named styles by genre and records the selected style and HUD in the look-spec and a `decisions` entry; only GUI prompts use them, so model and material prompts never ask for HUD parts. One table sets each genre's styles and one its HUD.
